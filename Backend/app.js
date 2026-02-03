@@ -20,24 +20,17 @@ const app = express();
 
 // Configurar CORS antes de las rutas
 app.use(cors({
-    origin: 'http://localhost:5173',  // Origen permitido
+    origin: 'http://localhost:5174',  // Origen permitido
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],  // Métodos permitidos
     allowedHeaders: ['Content-Type', 'Authorization'],  // Cabeceras permitidas
     credentials: true,  // Permitir credenciales como cookies
 }));
 
+
 app.use(morgan("dev"));
 app.use(express.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 
-// Imprimir las variables en consola
-console.log("Variables de configuración:");
-console.log(`PORT: ${PORT}`);
-console.log(`HOST_BD: ${HOST_BD}`);
-console.log(`PORT_BD: ${PORT_BD}`);
-console.log(`USER_BD: ${USER_BD}`);
-console.log(`PASSWORD_BD: ${PASSWORD_BD}`);
-console.log(`DATABASE: ${DATABASE}`);
 
 const options = {
     host: HOST_BD,
@@ -55,7 +48,12 @@ app.use(session({
     store: sessionStore,
     resave: false,
     saveUninitialized: false,
-    cookie: { secure: false } 
+    //cookie: { secure: false } 
+    cookie: {
+        secure: false, 
+        // httpOnly: true, 
+        // sameSite: 'Strict' 
+    }
 }));
 
 app.use("/api", express.static('recursos'));
@@ -64,12 +62,12 @@ app.use("/api", express.static('recursos'));
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-console.log("Ruta de ejecución:", __dirname);
+
 app.use("/api",rutasPublicas)
 app.use("/api", passwordrecovery);
 app.use("/api", updatePassword);
-app.use("/api", rutasUsuario); //,authenticate,
-//app.use("/api",authenticate, rutasAdministrador);
+app.use("/api",authenticate, rutasUsuario); //
+app.use("/api",authenticate, rutasAdministrador);
 
 
 app.post('/api/forgot-password', (req, res) => {
