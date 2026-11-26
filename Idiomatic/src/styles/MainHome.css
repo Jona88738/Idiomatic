@@ -1,3 +1,7 @@
+:root{
+   --font-size-p: clamp(1rem, 2vw, 2.3rem);
+}
+
 /*Pestaña Home  Movile */
 
 
@@ -19,7 +23,7 @@
         display:flex !important;
         flex-direction: column;
         position: absolute ;
-        width: 20%;
+        width: 100%;
         left: 0;
         
         align-items: center;
@@ -103,6 +107,8 @@
         font-family:helvetica neue;
         /* font-Size: 5vh; */
         margin-top: 8%;
+        padding-left: 80px;
+        z-index: 1 !important;
         
      }
 
@@ -399,6 +405,7 @@
     .NavBarOpciones{
         
         display:flex !important ;
+        width: 100%;
         justify-Content:right ;
         position: relative ;
         bottom: 50px  ;
@@ -475,10 +482,12 @@
      }
 
      .PresentacionTitulo{
-        position:absolute;
+        /* position:absolute; */
         left:8%;
         font-family:helvetica neue;
         font-Size:5vw;
+        z-index: 1 !important;
+        padding-left: 80px;
      }
 
      .ContenedorGif{
@@ -741,13 +750,12 @@
 
 @media  (min-width:1024px){
  
-
    .NavBarHome {
       position: sticky !important;
       top: 0;
       z-index: 1000;
       background: #F9FAFD;
-      /* height: 10vh; */
+      height: 7vh;
       max-height: 11vh;
       box-shadow: 0px 6px 2px gray;
       width: 100%;
@@ -758,13 +766,13 @@
   }
 
 
+
   .NavBarOpciones {
     display: flex;
     flex-direction: row;
     justify-content: flex-end; /* Alinea los botones a la derecha */
     gap: 30px !important; /* Espacio entre los botones */
     position: relative;
-    bottom: 50px;
     border-radius: 10px;
     margin-top: 20px !important;
     text-align: center !important;
@@ -775,7 +783,6 @@
         display:flex !important ;
         justify-Content:flex-end ;
         position: relative ;
-        bottom: 50px  ;
         margin-top: 5px !important;
         text-align: center !important;
         gap: 20px;
@@ -789,6 +796,7 @@
         color:black !important;
         border-radius: 10px !important;
         gap: 40px !important;
+        
     }
    .btnOpcion:hover{
          background-color: #EAE9FA  !important; /* Un degradado ligeramente más oscuro en hover */
@@ -855,10 +863,12 @@
      }
 
      .PresentacionTitulo{
-        position:absolute;
+        position:relative;
         left:8%;
         font-family:helvetica neue;
         font-Size:5vw;
+        z-index: 1 !important;
+        padding-left: 80px;
      }
 
      .ContenedorGif{
@@ -1160,3 +1170,43 @@
 
 
 }
+
+/*  new styles */
+
+.container_logo{
+   max-width: clamp(4rem, 6vw, 6rem);
+   height: auto;
+}
+.new_option_nav{
+   color: black !important;
+   font-size: clamp(1rem, 1.4vw, 1.6rem) !important;
+   font-family: "Century Gothic", monserrat !important;
+   font-weight: bold !important;
+}
+
+   .newbtnCrearCuenta {
+      background: linear-gradient(45deg, #b39ddb, #fbc02d) !important; /* Degradado lila a amarillo */
+      color: white !important;
+      font-weight: bold !important;
+      padding: 8px 16px;
+      border-radius: 30px !important; /* Borde redondeado */
+      transition: background 0.3s ease, transform 0.3s ease !important;
+      border: none !important; /* Sin borde */
+      text-transform: lowercase !important; /* Texto en minúsculas */
+      font-size: clamp(1rem, 1.4vw, 1.6rem) !important;
+    }
+    
+    .newbtnCrearCuenta:hover {
+      background: linear-gradient(45deg, #9575cd, #ffca28) !important; /* Un degradado ligeramente más oscuro en hover */
+      transform: scale(1.05) !important; /* Aumenta ligeramente el tamaño en hover */
+    }
+    .font_size_p{
+      font-size: var(--font-size-p) !important;
+      padding-left: 120px;
+    }
+    .text_size{
+      font-size: var(--font-size-p) !important;
+    }
+    .text_container{
+      font-size:  clamp(0.5rem, 1vw, 2rem) !important;
+    }

@@ -58,7 +58,7 @@ export default function NuestrosPlanes() {
                 zIndex: 1,
             }} />
 
-            <Typography variant="h4" sx={{
+            <Typography variant="h4" className="text_size" sx={{
                 fontFamily: 'Century Gothic, Montserrat',
                 fontWeight: 'bold',
                 marginBottom: '50px',
@@ -76,7 +76,7 @@ export default function NuestrosPlanes() {
                 gap: '20px',
                 marginTop: '20px',
                 zIndex: 2,
-                position: 'relative'
+                position: 'relative',
             }}>
                 {/* Plan Gratuito */}
                 <Card sx={{
@@ -88,14 +88,16 @@ export default function NuestrosPlanes() {
                     textAlign: 'center',
                     boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
                     zIndex: 2,
+                    minWidth: 'clamp(3rem, 15vw, 28rem)',
+
                 }}>
-                    <Typography variant="h5" sx={{ fontWeight: 'bold', marginBottom: '10px', fontFamily: 'Tahoma' , color: '#46467A'}}>
+                    <Typography variant="h5" className="text_size" sx={{ fontWeight: 'bold', marginBottom: '10px', fontFamily: 'Tahoma' , color: '#46467A'}}>
                         GRATUITO
                     </Typography>
-                    <Typography variant="body1" sx={{ marginBottom: '10px', color: '#666' }}>
+                    <Typography variant="body1" className="text_size" sx={{ marginBottom: '10px', color: '#666' }}>
                         Tiempo ilimitado
                     </Typography>
-                    <ul style={{ listStyleType: 'none', padding: 0, color: '#333', textAlign: 'left' , fontSize: '16px'}}>
+                    <ul className="text_container" style={{ listStyleType: 'none', padding: 0, color: '#333', textAlign: 'left' , fontSize: '16px'}}>
                         <li>• Contenido limitado</li>
                         <li>• Anuncios</li>
                         <li>• Acceso a AI</li>
@@ -130,19 +132,20 @@ export default function NuestrosPlanes() {
                     transform: 'scale(1.05)',
                     zIndex: 3,
                     position: 'relative',
+                    minWidth: 'clamp(3rem, 15vw, 28rem)',
                     transition: 'transform 0.3s ease, box-shadow 0.3s ease', // Efecto de transición
                     '&:hover': {
                         transform: 'scale(1.1)',
                         boxShadow: '0 8px 16px rgba(0, 0, 0, 0.3)'
                     }
                 }}>
-                    <Typography variant="h5" sx={{ fontWeight: 'bold', marginBottom: '10px', marginTop: '5px',  fontFamily: 'Tahoma' , color: '#46467A' }}>
+                    <Typography variant="h5" className="text_size" sx={{ fontWeight: 'bold', marginBottom: '10px', marginTop: '5px',  fontFamily: 'Tahoma' , color: '#46467A' }}>
                         PLUS
                     </Typography>
-                    <Typography variant="body1" sx={{ marginBottom: '10px', color: '#666' }}>
+                    <Typography className="text_size" variant="body1" sx={{ marginBottom: '10px', color: '#666' }}>
                         Tiempo ilimitado
                     </Typography>
-                    <ul style={{ listStyleType: 'none', padding: 0, color: '#333', textAlign: 'left' }}>
+                    <ul className="text_container" style={{ listStyleType: 'none', padding: 0, color: '#333', textAlign: 'left' }}>
                         <li>• Sin anuncios</li>
                         <li>• Acceso a contenido exclusivo</li>
                         <li>• Acceso a AI</li>

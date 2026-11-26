@@ -90,8 +90,10 @@ const LoginPage = () => {
   
 
   return (
+    <> 
+    <NavBar />
     <div className="login-page">
-      <NavBar />
+      
 
       <div className="login-container">
         {/* Sección Izquierda */}
@@ -184,6 +186,7 @@ const LoginPage = () => {
           </div>
         </div>
       </div>
+  </>
   );
 };
 

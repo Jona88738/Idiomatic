@@ -1,7 +1,7 @@
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
-import Box from '@mui/material/Box';
+import article from '@mui/material/Box';
 import { useNavigate } from 'react-router-dom';
 
 export default function Presentacion_Home() {
@@ -11,20 +11,25 @@ export default function Presentacion_Home() {
   return (
     <>
       <div className='PresentacionContenedor'>
-        <Container sx={{ marginTop: '40px' }}>
+        <section >
           <img className='PresentacionImage' src="/Vector1.svg" height="auto" alt="Logo de mi página" />
           <h1 className='PresentacionTitulo'>¡Descubre nuevos<br /> mundos aprendiendo<br /> nuevos idiomas!</h1>
-        </Container>
-
-        {/* Contenedor para el texto */}
-        <Box sx={{ display: 'flex', alignItems: 'center', marginTop: '420px', marginLeft: '-430px' }}>
+        
+         {/* Contenedor para el texto */}
+        <article >
           <Typography
             variant="body1"
-            sx={{ fontSize: '20px', fontFamily: 'Century Gothic', color: '#444', textAlign: 'justify', marginRight: '20px', marginBottom:'30px' }}
+            className='font_size_p'
+            sx={{ fontSize: '20px', fontFamily: 'Century Gothic', color: '#444', textAlign: 'justify', marginBottom:'30px' }}
           >
             Sumérgete en lecciones dinámicas, ejercicios auténticos y actividades prácticas diseñadas para hacerte sentir seguro y motivado en tu viaje hacia la fluidez.
           </Typography>
-        </Box>
+        </article>
+        
+        </section>
+
+
+       
 
         {/* Contenedor para el GIF y el botón */}
         <Container className='ContenedorGif' sx={{ alignItems: 'center', marginTop: '10px', marginRight: '30px' }}>
